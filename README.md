@@ -1,1 +1,1 @@
-# rv32i-disassembler
+# RISC-V 32 Dissasembler.
