@@ -1,0 +1,1 @@
+export { getDecoder } from './decoder'
