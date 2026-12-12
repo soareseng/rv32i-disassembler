@@ -1,13 +1,24 @@
-import { RInstruction } from "../decoder/decode_r";
-import { Instruction, InstructionType } from "../core/instruction";
+import { Instruction } from '../core/instruction'
 
-const formatRInstruction = (instruction: RInstruction) => {
-  return `${instruction.mnemonic} x${instruction.rd}, x${instruction.rs1}, x${instruction.rs2}`
+const formatRInstruction = (instruction: Instruction) => {
+  const rInstruction = instruction.R
+  if (!rInstruction)
+    throw new Error(`[formatRInstruction] Invalid R-Type instruction: ${rInstruction}`)
+  return `${rInstruction.mnemonic} x${rInstruction.rd}, x${rInstruction.rs1}, x${rInstruction.rs2}`
 }
 
+const instructionTypeToFormatterMap = {
+  R: formatRInstruction,
+} as const
+
 export const formatInstruction = (instruction: Instruction): string => {
-  if (instruction.instructionType === InstructionType.R && instruction.R) {
-    return formatRInstruction(instruction.R)
+  const instructionType = instruction.instructionType
+  const formatter =
+    instructionTypeToFormatterMap[instructionType as keyof typeof instructionTypeToFormatterMap]
+
+  if (!formatter) {
+    throw new Error('[formatInstruction] Invalid instruction.')
   }
-  throw new Error(`Unsupported instruction type: ${instruction.instructionType}`)
+
+  return formatter(instruction)
 }
