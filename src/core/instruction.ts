@@ -1,12 +1,12 @@
-import { RInstruction } from "../decoder/decode_r";
+import { RInstruction } from '../decoder/decode_r'
 
 export enum InstructionType {
-  R = "R",
-  I = "I",
-  S = "S",
-  B = "B",
-  U = "U",
-  J = "J",
+  R = 'R',
+  I = 'I',
+  S = 'S',
+  B = 'B',
+  U = 'U',
+  J = 'J',
 }
 
 export interface Instruction {
@@ -15,9 +15,9 @@ export interface Instruction {
 }
 
 export const parseInstruction = (instruction: string): number => {
-  return parseInt(instruction, 16)
+  return parseInt(instruction, 2)
 }
 
 export const extractOpcode = (instruction: number) => {
-  return instruction & 0x7F
+  return instruction & 0x7f
 }
